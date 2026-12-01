@@ -6,8 +6,8 @@
   --muted: #c0cdd5;
   --plum: #041b2d;
   --plum-soft: #0b3b59;
-  --coral: #c9a227;
-  --lipstick: #c9a227;
+  --coral: #dcc07a;
+  --lipstick: #dcc07a;
   --gold: #d7c19c;
   --sage: #dfcba8;
   --line: #31516a;
@@ -117,7 +117,7 @@ h1 em, h2 em { color: var(--coral); font-weight: 400; }
 }
 .button span { font-size: 14px; }
 .button-primary { background: var(--lipstick); color: var(--plum); }
-.button-primary:hover { background: #d8b23a; }
+.button-primary:hover { background: #e6cd8c; }
 .text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10px; font-weight: 600; text-decoration: none; }
 .text-link span { font-size: 15px; }
 .hero-note { margin-top: 42px; display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
@@ -388,3 +388,36 @@ nav a { font-size: 14px; }
   .contact-links small { font-size: 12px; }
   .site-footer { font-size: 11px; }
 }
+
+/* ===== Дорогое золото: градиент «шампанское → золото» ===== */
+:root {
+  --gold-grad: linear-gradient(120deg, #f6e7b8 0%, #e2c77f 30%, #c79d4a 58%, #ecd699 82%, #cfa850 100%);
+}
+h1 em, h2 em, .contact-copy h2 em {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #dcc07a;
+  padding-right: .08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.button-primary {
+  background: var(--gold-grad);
+  color: #0a1f33;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(214,178,94,.28), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: filter .2s ease, box-shadow .2s ease;
+}
+.button-primary:hover { background: var(--gold-grad); filter: brightness(1.08); box-shadow: 0 8px 26px rgba(214,178,94,.4), inset 0 1px 0 rgba(255,255,255,.5); }
+.eyebrow-dot { background: var(--gold-grad); }
+.menu-toggle { border-color: #cfa850; border-radius: 6px; }
+.card-number, .approach-count, .step > span, .clarity-list span, .audience-list span, .strip-mark {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero, .audience, .contact { background-image: radial-gradient(120% 80% at 70% 0%, rgba(20,60,100,.35) 0%, rgba(4,27,45,0) 60%); }
